@@ -30,17 +30,13 @@ export function HomePage() {
 
       {/* 1. Hero Section - Exact Reference Match with 100% Fully Visible Banner */}
       <section className="relative w-full bg-gradient-to-r from-[#eef2fa] via-[#f4f7fc] to-[#eef2fa] overflow-hidden">
-        {/* Banner Container */}
+        {/* Desktop & Tablet Banner Container (100% visible, zero cropping, full fidelity) */}
         <div className="relative w-full max-w-[1920px] mx-auto select-none">
-          {/* Main Hero Banner Image — full auto on tablet+, tall cover crop on mobile */}
+          {/* Main Hero Banner Image */}
           <img
             src="/images/hero-banner.png"
             alt="AIMS Healthcare College - Build a Rewarding Career in Healthcare"
-            className="
-              block w-full
-              h-[420px] object-cover object-[center_top]
-              sm:h-auto sm:object-contain sm:object-top
-            "
+            className="w-full h-auto block"
             loading="eager"
             decoding="async"
           />
