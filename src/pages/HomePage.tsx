@@ -28,123 +28,114 @@ export function HomePage() {
         description="AIMS Healthcare College in Ontario offers career-focused healthcare training, featuring our Personal Support Worker (PSW) Diploma with flexible schedules."
       />
 
-      {/* 1. Hero Section */}
-      <section className="relative w-full bg-gradient-to-br from-[#eef2fa] via-[#f4f7fc] to-[#eef2fa] overflow-hidden">
-
-        {/* ── MOBILE HERO (< sm) ── */}
-        <div className="sm:hidden flex flex-col">
-          {/* Top: college badge + headline */}
-          <div className="bg-gradient-to-b from-brand-navy to-[#0a3875] px-5 pt-8 pb-6 text-white text-center">
-            <div className="flex justify-center mb-4">
-              <img
-                src="/images/aims-logo.jpg"
-                alt="AIMS Healthcare College"
-                className="h-20 w-20 rounded-full object-contain bg-white p-1 shadow-xl"
-              />
-            </div>
-            <span className="inline-block text-[10px] font-bold tracking-widest uppercase text-brand-teal mb-3">
-              Registered Career College · Ontario
-            </span>
-            <h1 className="text-2xl font-extrabold font-heading leading-snug mb-2">
-              Build a Rewarding Career in Healthcare
-            </h1>
-            <p className="text-sm text-white/75 leading-relaxed mb-6 max-w-xs mx-auto">
-              Gain the skills and hands-on experience to make a real difference in people's lives as a Personal Support Worker in Ontario.
-            </p>
-            {/* CTA Buttons */}
-            <div className="flex flex-col gap-3">
-              <Link
-                to="/apply"
-                className="w-full flex items-center justify-center gap-2 bg-brand-teal hover:bg-teal-600 text-white font-bold py-3.5 rounded-2xl shadow-lg transition-colors text-sm"
-              >
-                <span>Apply Now for Next Intake</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/programs"
-                className="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold py-3.5 rounded-2xl transition-colors text-sm"
-              >
-                <span>Explore Programs</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Stats strip */}
-          <div className="grid grid-cols-2 gap-px bg-brand-border">
-            {[
-              { value: '400+', label: 'Theory Hours' },
-              { value: '300+', label: 'Practicum Hours' },
-              { value: '3', label: 'Study Formats' },
-              { value: '100%', label: 'Career-Focused' },
-            ].map((stat) => (
-              <Link
-                key={stat.label}
-                to="/programs/personal-support-worker"
-                className="bg-white hover:bg-brand-bg transition-colors px-4 py-5 text-center"
-              >
-                <p className="text-2xl font-extrabold text-brand-blue font-heading leading-none">{stat.value}</p>
-                <p className="text-xs text-brand-text/60 font-medium mt-1">{stat.label}</p>
-              </Link>
-            ))}
-          </div>
-
-          {/* Hero image - shown below on mobile for context */}
-          <div className="relative overflow-hidden max-h-52">
-            <img
-              src="/images/hero-banner.png"
-              alt="AIMS Healthcare College students"
-              className="w-full h-auto object-cover object-top"
-              loading="eager"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-white/60 to-transparent" />
-          </div>
-        </div>
-
-        {/* ── DESKTOP / TABLET HERO (sm+) ── */}
-        <div className="hidden sm:block relative w-full max-w-[1920px] mx-auto select-none">
+      {/* 1. Hero Section - Exact Reference Match with 100% Fully Visible Banner */}
+      <section className="relative w-full bg-gradient-to-r from-[#eef2fa] via-[#f4f7fc] to-[#eef2fa] overflow-hidden">
+        {/* Banner Container */}
+        <div className="relative w-full max-w-[1920px] mx-auto select-none">
+          {/* Main Hero Banner Image — full auto on tablet+, tall cover crop on mobile */}
           <img
             src="/images/hero-banner.png"
             alt="AIMS Healthcare College - Build a Rewarding Career in Healthcare"
-            className="w-full h-auto block"
+            className="
+              block w-full
+              h-[420px] object-cover object-[center_top]
+              sm:h-auto sm:object-contain sm:object-top
+            "
             loading="eager"
             decoding="async"
           />
-          {/* Interactive Clickable Overlays */}
+
+          {/* Interactive Clickable Overlays mapped to button & card positions */}
           <div className="absolute inset-0">
+            {/* APPLY NOW Button Hotspot */}
             <Link
               to="/apply"
               className="absolute rounded-full transition-all duration-200 hover:ring-2 hover:ring-white/80 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand-blue cursor-pointer"
-              style={{ left: '5.4%', top: '59.2%', width: '15.4%', height: '9.0%' }}
+              style={{
+                left: '5.4%',
+                top: '59.2%',
+                width: '15.4%',
+                height: '9.0%',
+              }}
               title="Apply Now for Next Intake"
               aria-label="Apply Now for Next Intake"
             >
               <span className="sr-only">Apply Now</span>
             </Link>
+
+            {/* EXPLORE PROGRAMS Button Hotspot */}
             <Link
               to="/programs"
               className="absolute rounded-full transition-all duration-200 hover:ring-2 hover:ring-brand-blue/50 hover:bg-brand-blue/[0.04] focus:outline-none focus:ring-2 focus:ring-brand-navy cursor-pointer"
-              style={{ left: '21.4%', top: '59.2%', width: '16.6%', height: '9.0%' }}
+              style={{
+                left: '21.4%',
+                top: '59.2%',
+                width: '16.6%',
+                height: '9.0%',
+              }}
               title="Explore Healthcare Programs"
               aria-label="Explore Healthcare Programs"
             >
               <span className="sr-only">Explore Programs</span>
             </Link>
-            <Link to="/programs/personal-support-worker" className="absolute rounded-2xl transition-all duration-200 hover:bg-brand-blue/[0.04] cursor-pointer" style={{ left: '5.2%', top: '71.5%', width: '9.8%', height: '21.0%' }} title="400+ Theory Hours" aria-label="400+ Theory Hours" />
-            <Link to="/programs/personal-support-worker" className="absolute rounded-2xl transition-all duration-200 hover:bg-brand-blue/[0.04] cursor-pointer" style={{ left: '15.6%', top: '71.5%', width: '9.8%', height: '21.0%' }} title="300+ Practicum Hours" aria-label="300+ Practicum Hours" />
-            <Link to="/programs/personal-support-worker" className="absolute rounded-2xl transition-all duration-200 hover:bg-brand-blue/[0.04] cursor-pointer" style={{ left: '26.0%', top: '71.5%', width: '9.8%', height: '21.0%' }} title="Flexible Study Options" aria-label="Flexible Study Options" />
-            <Link to="/career-opportunities" className="absolute rounded-2xl transition-all duration-200 hover:bg-brand-blue/[0.04] cursor-pointer" style={{ left: '36.4%', top: '71.5%', width: '9.8%', height: '21.0%' }} title="Career Opportunities" aria-label="Career Opportunities" />
+
+            {/* 4 Stat Cards Hotspots */}
+            <Link
+              to="/programs/personal-support-worker"
+              className="absolute rounded-2xl transition-all duration-200 hover:bg-brand-blue/[0.04] cursor-pointer"
+              style={{ left: '5.2%', top: '71.5%', width: '9.8%', height: '21.0%' }}
+              title="400+ Theory Hours"
+              aria-label="400+ Theory Hours - Comprehensive learning"
+            />
+            <Link
+              to="/programs/personal-support-worker"
+              className="absolute rounded-2xl transition-all duration-200 hover:bg-brand-blue/[0.04] cursor-pointer"
+              style={{ left: '15.6%', top: '71.5%', width: '9.8%', height: '21.0%' }}
+              title="300+ Practicum Hours"
+              aria-label="300+ Practicum Hours - Hands-on experience"
+            />
+            <Link
+              to="/programs/personal-support-worker"
+              className="absolute rounded-2xl transition-all duration-200 hover:bg-brand-blue/[0.04] cursor-pointer"
+              style={{ left: '26.0%', top: '71.5%', width: '9.8%', height: '21.0%' }}
+              title="Flexible Study Options"
+              aria-label="Flexible Study Options - Day, Evening & Weekend"
+            />
+            <Link
+              to="/career-opportunities"
+              className="absolute rounded-2xl transition-all duration-200 hover:bg-brand-blue/[0.04] cursor-pointer"
+              style={{ left: '36.4%', top: '71.5%', width: '9.8%', height: '21.0%' }}
+              title="Career Opportunities Across Ontario"
+              aria-label="Career Opportunities Across Ontario"
+            />
           </div>
         </div>
 
-        {/* SEO / Accessibility */}
+        {/* Mobile Action Buttons (< 640px) for optimal touch convenience */}
+        <div className="block sm:hidden px-4 py-4 bg-white border-b border-brand-border/60">
+          <div className="flex flex-col gap-2.5">
+            <PrimaryButton to="/apply" size="md" fullWidth className="!rounded-full shadow-md">
+              <span>Apply Now for Next Intake</span>
+              <ArrowRight className="w-4 h-4 ml-1.5" />
+            </PrimaryButton>
+            <PrimaryButton to="/programs" variant="outline" size="md" fullWidth className="!rounded-full !border-brand-navy/20 !text-brand-navy">
+              <span>Explore Programs</span>
+              <ArrowRight className="w-4 h-4 ml-1.5" />
+            </PrimaryButton>
+          </div>
+        </div>
+
+        {/* Semantic HTML for SEO and Accessibility */}
         <div className="sr-only">
           <h1>AIMS Healthcare College - Build a Rewarding Career in Healthcare</h1>
-          <p>Gain the skills, knowledge and hands-on experience to make a real difference in people's lives as a PSW in Ontario.</p>
+          <p>
+            Gain the skills, knowledge and hands-on experience to make a real difference in people's lives. Join AIMS Healthcare College and take the next step towards a meaningful career as a Personal Support Worker (PSW) in Ontario, Canada.
+          </p>
           <ul>
-            <li>400+ Theory Hours</li><li>300+ Practicum Hours</li>
-            <li>Flexible Study Options - Day, Evening &amp; Weekend</li>
-            <li>Career Opportunities Across Ontario</li>
+            <li>400+ Theory Hours - Comprehensive learning</li>
+            <li>300+ Practicum Hours - Hands-on experience</li>
+            <li>Flexible Study Options - Day, Evening & Weekend</li>
+            <li>Career Opportunities - Across Ontario</li>
           </ul>
         </div>
       </section>
