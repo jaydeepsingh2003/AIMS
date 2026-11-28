@@ -28,10 +28,53 @@ export function HomePage() {
         description="AIMS Healthcare College in Ontario offers career-focused healthcare training, featuring our Personal Support Worker (PSW) Diploma with flexible schedules."
       />
 
-      {/* 1. Hero Section - Exact Reference Match with 100% Fully Visible Banner */}
+      {/* 1. Hero Section */}
       <section className="relative w-full bg-gradient-to-r from-[#eef2fa] via-[#f4f7fc] to-[#eef2fa] overflow-hidden">
-        {/* Desktop & Tablet Banner Container (100% visible, zero cropping, full fidelity) */}
-        <div className="relative w-full max-w-[1920px] mx-auto select-none">
+
+        {/* ── MOBILE HERO (< sm) ── */}
+        <div className="block sm:hidden">
+          {/* Image with gradient overlay */}
+          <div className="relative w-full h-[88vw] max-h-[520px] overflow-hidden">
+            <img
+              src="/images/hero-mobile.jpg"
+              alt="AIMS Healthcare College Students"
+              className="w-full h-full object-cover object-center"
+              loading="eager"
+              decoding="async"
+            />
+            {/* Bottom gradient overlay for text */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#003366]/80 via-[#003366]/20 to-transparent" />
+            {/* Text overlay at bottom */}
+            <div className="absolute bottom-0 left-0 right-0 px-5 pb-5">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-brand-teal mb-1">
+                Ontario Registered Career College
+              </p>
+              <h1 className="text-2xl font-extrabold text-white font-heading leading-tight mb-1">
+                Build a Rewarding Career<br />in Healthcare
+              </h1>
+              <p className="text-xs text-white/80 leading-relaxed">
+                Personal Support Worker (PSW) Diploma — Flexible schedules. Real experience.
+              </p>
+            </div>
+          </div>
+
+          {/* Mobile CTA Buttons */}
+          <div className="px-4 py-4 bg-white border-b border-brand-border/60">
+            <div className="flex flex-col gap-2.5">
+              <PrimaryButton to="/apply" size="md" fullWidth className="!rounded-full shadow-md">
+                <span>Apply Now for Next Intake</span>
+                <ArrowRight className="w-4 h-4 ml-1.5" />
+              </PrimaryButton>
+              <PrimaryButton to="/programs" variant="outline" size="md" fullWidth className="!rounded-full !border-brand-navy/20 !text-brand-navy">
+                <span>Explore Programs</span>
+                <ArrowRight className="w-4 h-4 ml-1.5" />
+              </PrimaryButton>
+            </div>
+          </div>
+        </div>
+
+        {/* ── DESKTOP / TABLET HERO (sm+) — unchanged ── */}
+        <div className="hidden sm:block relative w-full max-w-[1920px] mx-auto select-none">
           {/* Main Hero Banner Image */}
           <img
             src="/images/hero-banner.png"
@@ -104,20 +147,6 @@ export function HomePage() {
               title="Career Opportunities Across Ontario"
               aria-label="Career Opportunities Across Ontario"
             />
-          </div>
-        </div>
-
-        {/* Mobile Action Buttons (< 640px) for optimal touch convenience */}
-        <div className="block sm:hidden px-4 py-4 bg-white border-b border-brand-border/60">
-          <div className="flex flex-col gap-2.5">
-            <PrimaryButton to="/apply" size="md" fullWidth className="!rounded-full shadow-md">
-              <span>Apply Now for Next Intake</span>
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </PrimaryButton>
-            <PrimaryButton to="/programs" variant="outline" size="md" fullWidth className="!rounded-full !border-brand-navy/20 !text-brand-navy">
-              <span>Explore Programs</span>
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </PrimaryButton>
           </div>
         </div>
 
