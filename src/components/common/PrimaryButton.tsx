@@ -7,7 +7,7 @@ export interface PrimaryButtonProps {
   to?: string;
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
-  variant?: 'primary' | 'outline' | 'white' | 'secondary';
+  variant?: 'primary' | 'outline' | 'white' | 'secondary' | 'teal';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
   disabled?: boolean;
@@ -28,23 +28,25 @@ export function PrimaryButton({
   fullWidth = false,
 }: PrimaryButtonProps) {
   const baseClasses =
-    'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+    'inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0';
 
   const sizeClasses = {
-    sm: 'px-4 py-2 text-xs',
-    md: 'px-5 py-2.5 text-sm',
-    lg: 'px-7 py-3.5 text-base',
+    sm: 'px-5 py-2 text-xs',
+    md: 'px-6 py-2.5 text-sm',
+    lg: 'px-8 py-3.5 text-base',
   };
 
   const variantClasses = {
     primary:
-      'bg-brand-blue text-white hover:bg-brand-navy focus:ring-brand-blue shadow-md shadow-brand-blue/20 hover:shadow-lg',
+      'bg-brand-blue text-white hover:bg-brand-navy focus:ring-brand-blue shadow-md shadow-brand-blue/20 hover:shadow-lg hover:shadow-brand-blue/25',
     outline:
       'border-2 border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white focus:ring-brand-blue',
     white:
-      'bg-white text-brand-blue hover:bg-brand-lavender focus:ring-white shadow-md',
+      'bg-white text-brand-navy hover:bg-brand-sky focus:ring-white shadow-md hover:shadow-lg',
     secondary:
-      'bg-white/15 text-white hover:bg-white/25 border border-white/20 focus:ring-white',
+      'bg-white/15 text-white hover:bg-white/25 border border-white/25 focus:ring-white backdrop-blur-sm',
+    teal:
+      'bg-brand-teal text-white hover:bg-[#24736c] focus:ring-brand-teal shadow-md shadow-brand-teal/25 hover:shadow-lg',
   };
 
   const classes = cn(

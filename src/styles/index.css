@@ -32,6 +32,10 @@
   .container-site {
     @apply max-w-site mx-auto px-4 sm:px-6 lg:px-8;
   }
+
+  .card-premium {
+    @apply bg-white rounded-3xl border border-brand-border/80 shadow-[0_4px_24px_-6px_rgba(16,42,86,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_-10px_rgba(23,61,134,0.14)] hover:border-brand-blue/30;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

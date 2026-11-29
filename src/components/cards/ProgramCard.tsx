@@ -14,11 +14,11 @@ export function ProgramCard({ program }: ProgramCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.6 }}
-      className="card-premium overflow-hidden border border-brand-border hover:border-brand-blue/40 shadow-sm hover:shadow-lg transition-all"
+      className="card-premium overflow-hidden"
     >
       <div className="grid md:grid-cols-12 gap-0 items-stretch">
         {/* Left Column: Image / Visual Accent */}
-        <div className="md:col-span-5 relative p-8 text-white flex flex-col justify-between overflow-hidden min-h-[320px]">
+        <div className="md:col-span-5 relative p-8 text-white flex flex-col justify-between overflow-hidden min-h-[340px]">
           {/* Background Photo */}
           <img
             src={program.image}

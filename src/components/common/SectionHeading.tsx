@@ -4,6 +4,7 @@ import { cn } from '../../lib/utils';
 interface SectionHeadingProps {
   title: string;
   subtitle?: string;
+  badge?: string;
   centered?: boolean;
   className?: string;
   light?: boolean;
@@ -12,6 +13,7 @@ interface SectionHeadingProps {
 export function SectionHeading({
   title,
   subtitle,
+  badge,
   centered = true,
   className,
   light = false,
@@ -22,22 +24,53 @@ export function SectionHeading({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5 }}
-      className={cn(centered && 'text-center', 'mb-12', className)}
+      className={cn(centered && 'text-center', 'mb-12 md:mb-14', className)}
     >
+      {badge && (
+        <span
+          className={cn(
+            'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4',
+            light
+              ? 'bg-white/15 text-brand-lavender'
+              : 'bg-brand-teal/10 text-brand-teal border border-brand-teal/20'
+          )}
+        >
+          {badge}
+        </span>
+      )}
       <h2
         className={cn(
-          'text-3xl md:text-4xl font-bold mb-4',
+          'text-3xl md:text-4xl lg:text-[2.5rem] font-bold mb-3 leading-tight',
           light ? 'text-white' : 'text-brand-navy'
         )}
       >
         {title}
       </h2>
+      {/* Curved organic underline accent */}
+      <div className={cn('mb-4', centered ? 'flex justify-center' : 'flex justify-start')}>
+        <svg
+          width="88"
+          height="10"
+          viewBox="0 0 88 10"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className={light ? 'text-brand-teal' : 'text-brand-teal'}
+          aria-hidden="true"
+        >
+          <path
+            d="M2 7.5C24 2 64 2 86 7.5"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
       {subtitle && (
         <p
           className={cn(
-            'text-lg max-w-2xl leading-relaxed',
+            'text-base md:text-lg max-w-2xl leading-relaxed',
             centered && 'mx-auto',
-            light ? 'text-white/80' : 'text-brand-text/70'
+            light ? 'text-white/80' : 'text-brand-text/75'
           )}
         >
           {subtitle}

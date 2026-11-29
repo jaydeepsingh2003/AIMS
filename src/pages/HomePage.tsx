@@ -4,11 +4,16 @@ import {
   ArrowRight,
   Heart,
   Users,
+  CheckCircle2,
+  ShieldCheck,
 } from 'lucide-react';
 import { Container } from '../components/common/Container';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { PrimaryButton } from '../components/common/PrimaryButton';
 import { CTASection } from '../components/common/CTASection';
+import { WaveDivider } from '../components/common/WaveDivider';
+import { AnimatedStatsStrip } from '../components/common/AnimatedStatsStrip';
+import { FAQAccordion, type FAQItem } from '../components/common/FAQAccordion';
 import { ProgramCard } from '../components/cards/ProgramCard';
 import { ScheduleCard } from '../components/cards/ScheduleCard';
 import { CareerPathCard } from '../components/cards/CareerPathCard';
@@ -17,6 +22,29 @@ import { PageMeta } from '../components/feedback/PageMeta';
 import { programs } from '../data/programs';
 import { careerPaths } from '../data/careers';
 import { admissionRequirements } from '../data/admissions';
+
+const homeFaqs: FAQItem[] = [
+  {
+    question: 'How long does the Personal Support Worker (PSW) program take?',
+    answer:
+      'Program duration depends on your chosen schedule: Day Classes run 27 weeks, Evening Classes run 36 weeks, and Weekend Classes run 43 weeks. Every format includes the full 400 theory hours and 300 clinical practicum hours.',
+  },
+  {
+    question: 'Do you help arrange clinical practicum placements?',
+    answer:
+      'Yes. AIMS Healthcare College coordinates your 300-hour supervised clinical practicum in licensed Ontario long-term care, retirement, or community care settings so you gain real-world confidence before graduation.',
+  },
+  {
+    question: 'Can I study while working or caring for family?',
+    answer:
+      'Absolutely. Our Day, Evening, and Weekend cohorts are specifically structured for adult learners, working professionals, and parents who need predictable, flexible timetables.',
+  },
+  {
+    question: 'What are the main admission requirements?',
+    answer:
+      'Applicants generally need an Ontario Secondary School Diploma (OSSD) or mature student status, English proficiency, standard medical/immunization clearances, and a Vulnerable Sector Check (VSC) prior to clinical placement.',
+  },
+];
 
 export function HomePage() {
   const pswProgram = programs[0];
@@ -165,53 +193,77 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Key Value Propositions / College Introduction */}
-      <section className="py-16 bg-white border-b border-brand-border">
+      {/* 2. Animated Count-Up Stats Strip */}
+      <AnimatedStatsStrip />
+
+      {/* 3. Key Value Propositions / Why AIMS */}
+      <section className="section-padding bg-white">
         <Container>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-6 rounded-2xl bg-brand-bg border border-brand-border/60 hover:border-brand-blue/30 transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue mb-4">
+          <SectionHeading
+            badge="Why AIMS Healthcare College"
+            title="Compassionate Training. Real Clinical Confidence."
+            subtitle="Registered career training in Stoney Creek, Ontario — designed to take you from classroom foundations to a fulfilling healthcare career."
+          />
+
+          <div className="grid md:grid-cols-3 gap-7">
+            <div className="card-premium p-7 sm:p-8">
+              <div className="w-13 h-13 w-12 h-12 rounded-2xl bg-brand-sky flex items-center justify-center text-brand-blue mb-5">
                 <Calendar className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold font-heading text-brand-navy mb-2">
+              <h3 className="text-xl font-bold font-heading text-brand-navy mb-2.5">
                 Flexible Scheduling
               </h3>
-              <p className="text-sm text-brand-text/75 leading-relaxed">
+              <p className="text-sm text-brand-text/75 leading-relaxed mb-4">
                 Whether you need daytime, evening, or weekend classes, our schedules are built to accommodate your family and work responsibilities.
               </p>
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Day, Evening &amp; Weekend Cohorts</span>
+              </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-brand-bg border border-brand-border/60 hover:border-brand-blue/30 transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-brand-teal/15 flex items-center justify-center text-brand-teal mb-4">
+            <div className="card-premium p-7 sm:p-8">
+              <div className="w-12 h-12 rounded-2xl bg-brand-teal/15 flex items-center justify-center text-brand-teal mb-5">
                 <Heart className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold font-heading text-brand-navy mb-2">
+              <h3 className="text-xl font-bold font-heading text-brand-navy mb-2.5">
                 Hands-on Clinical Practicum
               </h3>
-              <p className="text-sm text-brand-text/75 leading-relaxed">
+              <p className="text-sm text-brand-text/75 leading-relaxed mb-4">
                 Gain real-world patient care experience with 300 hours of clinical placement in licensed Ontario healthcare and long-term care facilities.
               </p>
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>300 Hours Supervised Placement</span>
+              </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-brand-bg border border-brand-border/60 hover:border-brand-blue/30 transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 mb-4">
+            <div className="card-premium p-7 sm:p-8">
+              <div className="w-12 h-12 rounded-2xl bg-brand-lavender/70 flex items-center justify-center text-brand-blue mb-5">
                 <Users className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold font-heading text-brand-navy mb-2">
+              <h3 className="text-xl font-bold font-heading text-brand-navy mb-2.5">
                 Supportive Community
               </h3>
-              <p className="text-sm text-brand-text/75 leading-relaxed">
+              <p className="text-sm text-brand-text/75 leading-relaxed mb-4">
                 Small class sizes and experienced clinical preceptors dedicated to your personal, academic, and career success from day one.
               </p>
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Ontario Registered Career College</span>
+              </div>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 3. Featured Personal Support Worker Program */}
-      <section className="section-padding bg-brand-bg">
+      <WaveDivider fillClass="text-brand-sky" bgClass="bg-white" />
+
+      {/* 4. Featured Personal Support Worker Program */}
+      <section className="section-padding bg-brand-sky">
         <Container>
           <SectionHeading
+            badge="Accredited Diploma"
             title="Featured Diploma Program"
             subtitle="Prepare for one of Ontario's most in-demand and impactful healthcare careers."
           />
@@ -219,10 +271,13 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 4. Flexible Study Schedules */}
-      <section className="section-padding bg-white border-t border-brand-border">
+      <WaveDivider fillClass="text-brand-cream" bgClass="bg-brand-sky" />
+
+      {/* 5. Flexible Study Schedules */}
+      <section className="section-padding bg-brand-cream">
         <Container>
           <SectionHeading
+            badge="Your Pace, Your Schedule"
             title="Study Schedules Built Around Your Life"
             subtitle="Choose the timetable that best fits your commitments without compromising instructional quality."
           />
@@ -235,15 +290,18 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 5. Career Pathways */}
-      <section className="section-padding bg-brand-lavender/30 border-y border-brand-border">
+      <WaveDivider fillClass="text-white" bgClass="bg-brand-cream" />
+
+      {/* 6. Career Pathways */}
+      <section className="section-padding bg-white">
         <Container>
           <SectionHeading
+            badge="Ontario Career Outlook"
             title="Rewarding Career Pathways for PSW Graduates"
             subtitle="Explore the diverse healthcare and community settings where Ontario Personal Support Workers make a difference."
           />
 
-          <div className="grid md:grid-cols-3 gap-8 mb-10">
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
             {careerPaths.map((career, idx) => (
               <CareerPathCard key={career.id} career={career} index={idx} />
             ))}
@@ -258,10 +316,13 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 6. Admissions Requirements Preview */}
-      <section className="section-padding bg-white">
+      <WaveDivider fillClass="text-brand-sky" bgClass="bg-white" />
+
+      {/* 7. Admissions Requirements Preview */}
+      <section className="section-padding bg-brand-sky">
         <Container>
           <SectionHeading
+            badge="Getting Started"
             title="Simple, Transparent Admissions"
             subtitle="Are you ready for your next educational chapter? Review our key prerequisite areas below."
           />
@@ -272,23 +333,38 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="p-6 rounded-2xl bg-brand-bg border border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div className="p-6 sm:p-8 rounded-3xl bg-white border border-brand-border/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
-              <h4 className="text-lg font-bold text-brand-navy font-heading">
+              <h4 className="text-lg font-bold text-brand-navy font-heading mb-1">
                 Need details on testing, medical clearances, or VSC?
               </h4>
               <p className="text-sm text-brand-text/70">
                 View our complete list of 6 prerequisite categories and admissions documentation checklist.
               </p>
             </div>
-            <PrimaryButton to="/admissions" size="md">
-              View Full Admissions Guide
+            <PrimaryButton to="/admissions" size="md" className="shrink-0">
+              <span>View Full Admissions Guide</span>
+              <ArrowRight className="w-4 h-4" />
             </PrimaryButton>
           </div>
         </Container>
       </section>
 
-      {/* 7. Final Enrolment CTA */}
+      <WaveDivider fillClass="text-brand-cream" bgClass="bg-brand-sky" />
+
+      {/* 8. Frequently Asked Questions (inspired by Divine Home Care) */}
+      <section className="section-padding bg-brand-cream">
+        <Container>
+          <SectionHeading
+            badge="Common Questions"
+            title="Frequently Asked Questions"
+            subtitle="Everything prospective students ask before starting their Personal Support Worker diploma."
+          />
+          <FAQAccordion items={homeFaqs} />
+        </Container>
+      </section>
+
+      {/* 9. Final Enrolment CTA */}
       <CTASection
         title="Begin Your Journey in Healthcare Today"
         description="Connect with our friendly admissions team in Stoney Creek, Ontario to discuss course schedules, entry requirements, and upcoming class start dates."

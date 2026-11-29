@@ -11,6 +11,8 @@ export default {
           blue: '#173D86',
           navy: '#102A56',
           lavender: '#E8E4F5',
+          sky: '#EEF4FB',
+          cream: '#FAF8F5',
           bg: '#F7F8FC',
           text: '#17243B',
           teal: '#2D8B83',

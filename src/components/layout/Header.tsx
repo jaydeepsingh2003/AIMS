@@ -9,6 +9,7 @@ import { cn } from '../../lib/utils';
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
@@ -18,6 +19,12 @@ export function Header() {
     setMobileMenuOpen(false);
     setMoreDropdownOpen(false);
   }
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -33,7 +40,14 @@ export function Header() {
   const isMoreActive = moreNavigation.some((item) => location.pathname === item.href);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-sm border-b border-brand-border">
+    <header
+      className={cn(
+        'sticky top-0 z-50 w-full transition-all duration-300 border-b',
+        scrolled
+          ? 'bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(16,42,86,0.08)] border-brand-border/80'
+          : 'bg-white shadow-sm border-brand-border'
+      )}
+    >
       {/* Top Bar for Contact & Ontario Info */}
       <div className="bg-brand-navy text-white text-xs py-2 px-4 sm:px-6 lg:px-8">
         <div className="max-w-site mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
@@ -96,10 +110,10 @@ export function Header() {
                 to={item.href}
                 className={({ isActive }) =>
                   cn(
-                    'px-3.5 py-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-brand-blue',
+                    'px-4 py-2 rounded-full text-sm font-medium transition-colors focus-visible:outline-brand-blue',
                     isActive
-                      ? 'text-brand-blue bg-brand-lavender/60 font-semibold'
-                      : 'text-brand-text/80 hover:text-brand-blue hover:bg-slate-50'
+                      ? 'text-brand-blue bg-brand-sky font-semibold'
+                      : 'text-brand-text/80 hover:text-brand-blue hover:bg-brand-sky/60'
                   )
                 }
               >
@@ -113,10 +127,10 @@ export function Header() {
                 type="button"
                 onClick={() => setMoreDropdownOpen(!moreDropdownOpen)}
                 className={cn(
-                  'flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-brand-blue',
+                  'flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium transition-colors focus-visible:outline-brand-blue',
                   isMoreActive || moreDropdownOpen
-                    ? 'text-brand-blue bg-brand-lavender/60 font-semibold'
-                    : 'text-brand-text/80 hover:text-brand-blue hover:bg-slate-50'
+                    ? 'text-brand-blue bg-brand-sky font-semibold'
+                    : 'text-brand-text/80 hover:text-brand-blue hover:bg-brand-sky/60'
                 )}
                 aria-expanded={moreDropdownOpen}
                 aria-haspopup="true"
@@ -163,7 +177,7 @@ export function Header() {
           <div className="flex items-center gap-2 lg:hidden">
             <Link
               to="/apply"
-              className="text-xs font-semibold bg-brand-blue text-white px-3 py-1.5 rounded-lg hover:bg-brand-navy transition-colors"
+              className="text-xs font-semibold bg-brand-blue text-white px-4 py-2 rounded-full hover:bg-brand-navy transition-colors shadow-sm"
             >
               Apply
             </Link>
