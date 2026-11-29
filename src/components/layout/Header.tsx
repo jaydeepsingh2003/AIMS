@@ -49,75 +49,76 @@ export function Header() {
       )}
     >
       {/* Top Bar for Contact & Ontario Info */}
-      <div className="bg-brand-navy text-white text-xs py-2 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-site mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
+      <div className="bg-brand-navy text-white text-xs py-1.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-site mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <a
               href={`tel:${siteInfo.phone.replace(/[^0-9]/g, '')}`}
-              className="flex items-center gap-1.5 text-white/85 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 text-white/85 hover:text-white transition-colors shrink-0"
             >
-              <Phone className="w-3.5 h-3.5 text-brand-teal" />
+              <Phone className="w-3 h-3 text-brand-teal" />
               <span>{siteInfo.phone}</span>
             </a>
             <span className="hidden sm:inline text-white/30">|</span>
             <a
               href={`mailto:${siteInfo.email}`}
-              className="flex items-center gap-1.5 text-white/85 hover:text-white transition-colors"
+              className="hidden sm:flex items-center gap-1.5 text-white/85 hover:text-white transition-colors truncate"
             >
-              <Mail className="w-3.5 h-3.5 text-brand-teal" />
-              <span>{siteInfo.email}</span>
+              <Mail className="w-3 h-3 text-brand-teal shrink-0" />
+              <span className="truncate">{siteInfo.email}</span>
             </a>
-            <span className="hidden md:inline text-white/30">|</span>
-            <span className="hidden md:flex items-center gap-1.5 text-white/70">
-              <MapPin className="w-3.5 h-3.5 text-brand-teal" />
-              <span>Stoney Creek, Ontario, Canada</span>
+            <span className="hidden xl:inline text-white/30">|</span>
+            <span className="hidden xl:flex items-center gap-1.5 text-white/70 shrink-0">
+              <MapPin className="w-3 h-3 text-brand-teal" />
+              <span>Stoney Creek, ON</span>
             </span>
           </div>
           <Link
             to="/apply"
-            className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-wide bg-white/10 hover:bg-white/15 border border-white/15 px-3 py-1 rounded-full text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide bg-white/10 hover:bg-white/15 border border-white/15 px-2.5 py-0.5 rounded-full text-white transition-colors shrink-0"
           >
-            <span className="relative flex h-2 w-2">
+            <span className="relative flex h-1.5 w-1.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-coral opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-coral" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-coral" />
             </span>
-            <span>Now Welcoming New PSW Students • Apply Today</span>
+            <span className="hidden sm:inline">Now Welcoming PSW Students</span>
+            <span className="sm:hidden">Next Intake Open</span>
           </Link>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
       <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16">
           {/* College Logo & Tagline */}
-          <Link to="/" className="flex items-center gap-3 group focus-visible:outline-brand-blue">
+          <Link to="/" className="flex items-center gap-2.5 group focus-visible:outline-brand-blue shrink-0">
             <img
               src="/images/aims-logo.jpg"
               alt="AIMS Healthcare College Logo"
-              className="h-14 w-14 object-contain rounded-full shadow-md group-hover:opacity-90 transition-opacity"
+              className="h-11 w-11 object-contain rounded-full shadow-sm group-hover:opacity-90 transition-opacity"
             />
             <div className="flex flex-col">
-              <span className="text-xl font-bold font-heading text-brand-navy tracking-tight leading-tight group-hover:text-brand-blue transition-colors">
+              <span className="text-lg font-bold font-heading text-brand-navy tracking-tight leading-tight group-hover:text-brand-blue transition-colors">
                 AIMS
               </span>
-              <span className="text-xs uppercase tracking-wider font-semibold text-brand-blue leading-tight">
+              <span className="text-[11px] uppercase tracking-wider font-semibold text-brand-blue leading-tight">
                 Healthcare College
               </span>
-              <span className="text-[10px] text-brand-text/60 italic leading-tight">
+              <span className="text-[9px] text-brand-text/60 italic leading-tight">
                 A Way to Success
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5">
             {mainNavigation.map((item) => (
               <NavLink
                 key={item.href}
                 to={item.href}
                 className={({ isActive }) =>
                   cn(
-                    'px-4 py-2 rounded-full text-sm font-medium transition-colors focus-visible:outline-brand-blue',
+                    'px-3 py-1.5 rounded-full text-sm font-medium transition-colors focus-visible:outline-brand-blue whitespace-nowrap',
                     isActive
                       ? 'text-brand-blue bg-brand-sky font-semibold'
                       : 'text-brand-text/80 hover:text-brand-blue hover:bg-brand-sky/60'
@@ -134,7 +135,7 @@ export function Header() {
                 type="button"
                 onClick={() => setMoreDropdownOpen(!moreDropdownOpen)}
                 className={cn(
-                  'flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium transition-colors focus-visible:outline-brand-blue',
+                  'flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-medium transition-colors focus-visible:outline-brand-blue whitespace-nowrap',
                   isMoreActive || moreDropdownOpen
                     ? 'text-brand-blue bg-brand-sky font-semibold'
                     : 'text-brand-text/80 hover:text-brand-blue hover:bg-brand-sky/60'
@@ -174,8 +175,8 @@ export function Header() {
           </nav>
 
           {/* Desktop Right Action: Apply Now */}
-          <div className="hidden lg:flex items-center gap-3">
-            <PrimaryButton to="/apply" size="md">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <PrimaryButton to="/apply" size="sm">
               Apply Now
             </PrimaryButton>
           </div>
