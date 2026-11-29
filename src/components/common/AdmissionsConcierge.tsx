@@ -97,20 +97,23 @@ export function AdmissionsConcierge() {
         )}
       </AnimatePresence>
 
-      {/* Trigger Pill */}
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-brand-navy hover:bg-brand-blue text-white text-sm font-semibold shadow-[0_12px_30px_-6px_rgba(16,42,86,0.4)] hover:-translate-y-0.5 transition-all duration-200 border border-white/15"
-      >
-        <span className="relative flex h-2.5 w-2.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-coral opacity-75" />
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-coral" />
-        </span>
-        <MessageCircleHeart className="w-4 h-4 text-brand-teal" />
-        <span>Questions? Talk to Admissions</span>
-      </button>
+      {/* Trigger Button — small round red FAB like WhatsApp */}
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-label="Questions? Talk to Admissions"
+          title="Questions? Talk to Admissions"
+          className="relative w-14 h-14 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-[0_8px_24px_rgba(220,38,38,0.45)] hover:scale-105 active:scale-95 transition-all duration-200 ring-4 ring-white"
+        >
+          {open ? (
+            <X className="w-6 h-6" />
+          ) : (
+            <MessageCircleHeart className="w-7 h-7" />
+          )}
+        </button>
+      </div>
     </div>
   );
 }
