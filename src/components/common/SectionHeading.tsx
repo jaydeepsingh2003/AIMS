@@ -3,8 +3,10 @@ import { cn } from '../../lib/utils';
 
 interface SectionHeadingProps {
   title: string;
+  highlight?: string;
   subtitle?: string;
   badge?: string;
+  badgeTone?: 'teal' | 'coral';
   centered?: boolean;
   className?: string;
   light?: boolean;
@@ -12,12 +14,31 @@ interface SectionHeadingProps {
 
 export function SectionHeading({
   title,
+  highlight,
   subtitle,
   badge,
+  badgeTone = 'teal',
   centered = true,
   className,
   light = false,
 }: SectionHeadingProps) {
+  const renderTitle = () => {
+    if (!highlight || !title.includes(highlight)) {
+      return title;
+    }
+    const [before, ...rest] = title.split(highlight);
+    const after = rest.join(highlight);
+    return (
+      <>
+        {before}
+        <span className={cn('italic font-semibold', light ? 'text-brand-coral' : 'text-brand-teal')}>
+          {highlight}
+        </span>
+        {after}
+      </>
+    );
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -32,7 +53,9 @@ export function SectionHeading({
             'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4',
             light
               ? 'bg-white/15 text-brand-lavender'
-              : 'bg-brand-teal/10 text-brand-teal border border-brand-teal/20'
+              : badgeTone === 'coral'
+                ? 'bg-brand-coral/10 text-brand-coral border border-brand-coral/25'
+                : 'bg-brand-teal/10 text-brand-teal border border-brand-teal/20'
           )}
         >
           {badge}
@@ -44,7 +67,7 @@ export function SectionHeading({
           light ? 'text-white' : 'text-brand-navy'
         )}
       >
-        {title}
+        {renderTitle()}
       </h2>
       {/* Curved organic underline accent */}
       <div className={cn('mb-4', centered ? 'flex justify-center' : 'flex justify-start')}>

@@ -6,6 +6,10 @@ import {
   Users,
   CheckCircle2,
   ShieldCheck,
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
 } from 'lucide-react';
 import { Container } from '../components/common/Container';
 import { SectionHeading } from '../components/common/SectionHeading';
@@ -22,6 +26,7 @@ import { PageMeta } from '../components/feedback/PageMeta';
 import { programs } from '../data/programs';
 import { careerPaths } from '../data/careers';
 import { admissionRequirements } from '../data/admissions';
+import { siteInfo } from '../data/site';
 
 const homeFaqs: FAQItem[] = [
   {
@@ -200,14 +205,16 @@ export function HomePage() {
       <section className="section-padding bg-white">
         <Container>
           <SectionHeading
-            badge="Why AIMS Healthcare College"
+            badge="Welcome to AIMS Healthcare College"
+            badgeTone="coral"
             title="Compassionate Training. Real Clinical Confidence."
+            highlight="Clinical"
             subtitle="Registered career training in Stoney Creek, Ontario — designed to take you from classroom foundations to a fulfilling healthcare career."
           />
 
           <div className="grid md:grid-cols-3 gap-7">
             <div className="card-premium p-7 sm:p-8">
-              <div className="w-13 h-13 w-12 h-12 rounded-2xl bg-brand-sky flex items-center justify-center text-brand-blue mb-5">
+              <div className="w-12 h-12 rounded-2xl bg-brand-sky flex items-center justify-center text-brand-blue mb-5">
                 <Calendar className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold font-heading text-brand-navy mb-2.5">
@@ -216,14 +223,14 @@ export function HomePage() {
               <p className="text-sm text-brand-text/75 leading-relaxed mb-4">
                 Whether you need daytime, evening, or weekend classes, our schedules are built to accommodate your family and work responsibilities.
               </p>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal">
-                <CheckCircle2 className="w-4 h-4" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal bg-brand-sage px-3 py-1 rounded-full">
+                <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Day, Evening &amp; Weekend Cohorts</span>
               </div>
             </div>
 
             <div className="card-premium p-7 sm:p-8">
-              <div className="w-12 h-12 rounded-2xl bg-brand-teal/15 flex items-center justify-center text-brand-teal mb-5">
+              <div className="w-12 h-12 rounded-2xl bg-brand-sage flex items-center justify-center text-brand-teal mb-5">
                 <Heart className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold font-heading text-brand-navy mb-2.5">
@@ -232,14 +239,14 @@ export function HomePage() {
               <p className="text-sm text-brand-text/75 leading-relaxed mb-4">
                 Gain real-world patient care experience with 300 hours of clinical placement in licensed Ontario healthcare and long-term care facilities.
               </p>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal">
-                <CheckCircle2 className="w-4 h-4" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal bg-brand-sage px-3 py-1 rounded-full">
+                <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>300 Hours Supervised Placement</span>
               </div>
             </div>
 
             <div className="card-premium p-7 sm:p-8">
-              <div className="w-12 h-12 rounded-2xl bg-brand-lavender/70 flex items-center justify-center text-brand-blue mb-5">
+              <div className="w-12 h-12 rounded-2xl bg-brand-coral/10 flex items-center justify-center text-brand-coral mb-5">
                 <Users className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold font-heading text-brand-navy mb-2.5">
@@ -248,8 +255,8 @@ export function HomePage() {
               <p className="text-sm text-brand-text/75 leading-relaxed mb-4">
                 Small class sizes and experienced clinical preceptors dedicated to your personal, academic, and career success from day one.
               </p>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal">
-                <ShieldCheck className="w-4 h-4" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-teal bg-brand-sage px-3 py-1 rounded-full">
+                <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Ontario Registered Career College</span>
               </div>
             </div>
@@ -264,7 +271,8 @@ export function HomePage() {
         <Container>
           <SectionHeading
             badge="Accredited Diploma"
-            title="Featured Diploma Program"
+            title="Your Path to Becoming a Certified PSW"
+            highlight="Certified PSW"
             subtitle="Prepare for one of Ontario's most in-demand and impactful healthcare careers."
           />
           <ProgramCard program={pswProgram} />
@@ -278,7 +286,9 @@ export function HomePage() {
         <Container>
           <SectionHeading
             badge="Your Pace, Your Schedule"
+            badgeTone="coral"
             title="Study Schedules Built Around Your Life"
+            highlight="Your Life"
             subtitle="Choose the timetable that best fits your commitments without compromising instructional quality."
           />
 
@@ -297,8 +307,9 @@ export function HomePage() {
         <Container>
           <SectionHeading
             badge="Ontario Career Outlook"
-            title="Rewarding Career Pathways for PSW Graduates"
-            subtitle="Explore the diverse healthcare and community settings where Ontario Personal Support Workers make a difference."
+            title="Where Your Compassion Makes a Difference"
+            highlight="Compassion"
+            subtitle="Explore the diverse healthcare and community settings where Ontario Personal Support Workers build rewarding careers."
           />
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
@@ -323,8 +334,9 @@ export function HomePage() {
         <Container>
           <SectionHeading
             badge="Getting Started"
-            title="Simple, Transparent Admissions"
-            subtitle="Are you ready for your next educational chapter? Review our key prerequisite areas below."
+            title="We'll Guide You Every Step of the Way"
+            highlight="Every Step"
+            subtitle="Ready for your next chapter? Review our key prerequisite areas — our friendly team helps you through every document."
           />
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
@@ -358,9 +370,55 @@ export function HomePage() {
           <SectionHeading
             badge="Common Questions"
             title="Frequently Asked Questions"
+            highlight="Questions"
             subtitle="Everything prospective students ask before starting their Personal Support Worker diploma."
           />
           <FAQAccordion items={homeFaqs} />
+
+          {/* Pre-Footer Campus Welcome Card */}
+          <div className="mt-14 p-7 sm:p-10 rounded-3xl bg-white border border-brand-border/80 shadow-[0_12px_36px_-10px_rgba(16,42,86,0.1)] grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full bg-brand-coral/10 text-brand-coral mb-3">
+                Visit Our Stoney Creek Campus
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-bold font-heading text-brand-navy mb-2">
+                Still Have Questions? Let&apos;s Talk in Person or by Phone
+              </h3>
+              <p className="text-sm sm:text-base text-brand-text/75 leading-relaxed mb-5">
+                Whether you&apos;re switching careers or starting fresh in healthcare, our admissions team is happy to walk you through schedules, tuition options, and next intake dates.
+              </p>
+              <div className="flex flex-wrap gap-4 text-xs sm:text-sm text-brand-navy font-medium">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-brand-teal" />
+                  <span>{siteInfo.address}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-4 h-4 text-brand-coral" />
+                  <span>Mon–Fri: 9 AM – 5 PM</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+              <a
+                href={`tel:${siteInfo.phone.replace(/[^0-9]/g, '')}`}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-brand-teal hover:bg-[#24736c] text-white text-sm font-bold shadow-md shadow-brand-teal/20 transition-all hover:-translate-y-0.5"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call {siteInfo.phone}</span>
+              </a>
+              <a
+                href={`mailto:${siteInfo.email}`}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border-2 border-brand-blue/20 bg-brand-sky hover:border-brand-blue text-brand-navy text-sm font-bold transition-all"
+              >
+                <Mail className="w-4 h-4 text-brand-blue" />
+                <span>Email Admissions</span>
+              </a>
+              <p className="text-[11px] text-center text-brand-text/60">
+                No application fee to inquire • Friendly reply within 1 business day
+              </p>
+            </div>
+          </div>
         </Container>
       </section>
 

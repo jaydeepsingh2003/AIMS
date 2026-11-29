@@ -13,6 +13,8 @@ export default {
           lavender: '#E8E4F5',
           sky: '#EEF4FB',
           cream: '#FAF8F5',
+          sage: '#EDF7F5',
+          coral: '#E87A5D',
           bg: '#F7F8FC',
           text: '#17243B',
           teal: '#2D8B83',

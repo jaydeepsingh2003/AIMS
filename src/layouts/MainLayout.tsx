@@ -2,6 +2,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Phone, ArrowRight } from 'lucide-react';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
+import { AdmissionsConcierge } from '../components/common/AdmissionsConcierge';
 import { useScrollToTop } from '../hooks/useScrollToTop';
 import { siteInfo } from '../data/site';
 
@@ -17,6 +18,9 @@ export function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+
+      {/* Desktop Floating Admissions Concierge Pill */}
+      <AdmissionsConcierge />
 
       {/* Mobile Sticky Bottom CTA Bar (inspired by Home Instead Canada) */}
       {!hideStickyBar && (
